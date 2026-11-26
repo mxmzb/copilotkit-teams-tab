@@ -1,0 +1,245 @@
+/* Tokens follow the Teams themes (default / dark / contrast) so the tab looks
+   native whichever theme the user runs; page.tsx sets data-theme from Teams. */
+:root {
+  --dd-bg: #f5f5f5;
+  --dd-surface: #ffffff;
+  --dd-surface-2: #f0f0f0;
+  --dd-border: #e0e0e0;
+  --dd-text: #242424;
+  --dd-muted: #616161;
+  --dd-accent: #5b5fc7;
+  --dd-accent-soft: #e8ebfa;
+  --dd-warn: #c4314b;
+  --dd-ok: #0e7a0b;
+  --dd-ok-soft: #e7f2da;
+  --dd-info: #8a5300;
+  --dd-info-soft: #fbf0d8;
+  --dd-highlight: #fff4ce;
+  --dd-radius: 6px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --dd-bg: #1f1f1f;
+  --dd-surface: #292929;
+  --dd-surface-2: #333333;
+  --dd-border: #3d3d3d;
+  --dd-text: #ffffff;
+  --dd-muted: #adadad;
+  --dd-accent: #7f85f5;
+  --dd-accent-soft: #2f2f4a;
+  --dd-warn: #f9526b;
+  --dd-ok: #92c353;
+  --dd-ok-soft: #233019;
+  --dd-info: #f8d22a;
+  --dd-info-soft: #3b3420;
+  --dd-highlight: #463f1c;
+  color-scheme: dark;
+}
+:root[data-theme="contrast"] {
+  --dd-bg: #000000;
+  --dd-surface: #000000;
+  --dd-surface-2: #000000;
+  --dd-border: #ffffff;
+  --dd-text: #ffffff;
+  --dd-muted: #ffffff;
+  --dd-accent: #ffff00;
+  --dd-accent-soft: #000000;
+  --dd-warn: #ffff00;
+  --dd-ok: #3ff23f;
+  --dd-ok-soft: #000000;
+  --dd-info: #ffff00;
+  --dd-info-soft: #000000;
+  --dd-highlight: #1aebff33;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--dd-bg);
+  color: var(--dd-text);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 14px;
+}
+button, select { font: inherit; color: inherit; }
+
+.muted { color: var(--dd-muted); }
+.small { font-size: 12px; }
+.mono { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: 12px; }
+.cap { text-transform: capitalize; }
+.aged { color: var(--dd-warn); font-weight: 600; }
+
+/* ── Shell: stock left, chat right; stacked with a switch when narrow ── */
+.shell {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "top top" "stock chat";
+}
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--dd-surface);
+  border-bottom: 1px solid var(--dd-border);
+}
+.stock-pane { grid-area: stock; overflow: auto; padding: 16px; }
+.chat-pane {
+  grid-area: chat;
+  border-left: 1px solid var(--dd-border);
+  background: var(--dd-surface);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.chat-pane > * { flex: 1; min-height: 0; }
+.pane-switch { display: none; margin-left: auto; }
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; grid-template-areas: "top" "stock"; }
+  .shell[data-pane="chat"] { grid-template-areas: "top" "chat"; }
+  .shell[data-pane="stock"] .chat-pane,
+  .shell[data-pane="chat"] .stock-pane { display: none; }
+  .chat-pane { border-left: 0; }
+  .pane-switch { display: flex; }
+  .host-badge { display: none; }
+}
+/* Meeting side panel: always the narrow layout, chat first. */
+.shell.side-panel { grid-template-columns: 1fr; grid-template-areas: "top" "chat"; }
+.shell.side-panel[data-pane="stock"] { grid-template-areas: "top" "stock"; }
+.shell.side-panel[data-pane="stock"] .chat-pane,
+.shell.side-panel:not([data-pane="stock"]) .stock-pane { display: none; }
+.shell.side-panel .pane-switch { display: flex; }
+
+.pane-switch button {
+  border: 1px solid var(--dd-border);
+  background: var(--dd-surface);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.pane-switch button:first-child { border-radius: var(--dd-radius) 0 0 var(--dd-radius); }
+.pane-switch button:last-child { border-radius: 0 var(--dd-radius) var(--dd-radius) 0; border-left: 0; }
+.pane-switch button[aria-pressed="true"] { background: var(--dd-accent-soft); color: var(--dd-accent); font-weight: 600; }
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-name { font-weight: 700; }
+.logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--dd-accent);
+  color: var(--dd-surface);
+  font-weight: 700;
+  font-size: 13px;
+}
+.logo.big { width: 64px; height: 64px; font-size: 24px; border-radius: 14px; }
+
+.host-badge {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--dd-border);
+  color: var(--dd-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 50%;
+}
+.host-badge.teams { color: var(--dd-accent); border-color: var(--dd-accent); background: var(--dd-accent-soft); }
+.host-badge .dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dd-ok);
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+
+/* ── KPIs, filters, table ── */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.kpi { background: var(--dd-surface); border: 1px solid var(--dd-border); border-radius: var(--dd-radius); padding: 10px 12px; }
+.kpi-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.kpi.warn .kpi-value { color: var(--dd-warn); }
+
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.filter { display: flex; align-items: center; gap: 6px; }
+.filter span { color: var(--dd-muted); font-size: 12px; }
+.filter select {
+  background: var(--dd-surface);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--dd-radius);
+  padding: 4px 8px;
+}
+.chip { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--dd-accent-soft); color: var(--dd-accent); }
+.link-button { background: none; border: 0; color: var(--dd-accent); cursor: pointer; padding: 0; }
+.count { margin: 4px 0 8px; }
+
+.table-wrap { background: var(--dd-surface); border: 1px solid var(--dd-border); border-radius: var(--dd-radius); overflow: auto; }
+table.stock { width: 100%; border-collapse: collapse; }
+.stock th, .stock td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--dd-border); white-space: nowrap; }
+.stock th { font-size: 12px; color: var(--dd-muted); font-weight: 600; background: var(--dd-surface-2); position: sticky; top: 0; }
+.stock .num { text-align: right; font-variant-numeric: tabular-nums; }
+.stock tr:last-child td { border-bottom: 0; }
+.stock tr.highlight td { background: var(--dd-highlight); transition: background 0.4s; }
+.stock .empty { text-align: center; color: var(--dd-muted); padding: 24px; }
+.th-button { background: none; border: 0; padding: 0; font-weight: 600; color: inherit; cursor: pointer; }
+
+.pill { font-size: 12px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+.pill-available { background: var(--dd-ok-soft); color: var(--dd-ok); }
+.pill-reserved { background: var(--dd-accent-soft); color: var(--dd-accent); }
+.pill-in_transit { background: var(--dd-info-soft); color: var(--dd-info); }
+
+/* ── Cards rendered in chat ── */
+.card {
+  background: var(--dd-surface);
+  border: 1px solid var(--dd-border);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 6px 0;
+  color: var(--dd-text);
+}
+.card-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--dd-muted); margin-bottom: 6px; }
+.vehicle-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.vehicle-title { font-weight: 700; }
+.vehicle-stats { display: flex; gap: 24px; margin-top: 10px; }
+.vehicle-stats > div { display: flex; flex-direction: column; }
+.hitl-line { margin: 10px 0 8px; }
+.hitl-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--dd-border);
+  background: var(--dd-surface);
+  border-radius: var(--dd-radius);
+  padding: 5px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.primary { background: var(--dd-accent); border-color: var(--dd-accent); color: var(--dd-surface); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.chart-card figcaption { font-weight: 600; margin-bottom: 8px; }
+.chart-card { margin: 6px 0; }
+.chart-label { fill: var(--dd-text); font-size: 12px; text-transform: capitalize; }
+.chart-value { fill: var(--dd-muted); font-size: 12px; }
+.chart-bar { fill: var(--dd-accent); }
+
+/* ── Tab configuration page ── */
+.config { max-width: 420px; margin: 48px auto; padding: 0 16px; text-align: center; }
+.config h1 { font-size: 20px; margin: 12px 0 8px; }
+.config .logo { margin: 0 auto; }
+
+.tool-chip {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 10px;
+  margin: 4px 0;
+  border-radius: 999px;
+  border: 1px solid var(--dd-border);
+  background: var(--dd-surface-2);
+}

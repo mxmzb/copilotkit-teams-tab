@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.25",
+  "version": "1.0.2",
+  "id": "2500b898-bd3f-4c78-944d-c908a063d216",
+  "developer": {
+    "name": "CopilotKit",
+    "websiteUrl": "https://copilotkit.ai",
+    "privacyUrl": "https://copilotkit.ai/privacy",
+    "termsOfUseUrl": "https://copilotkit.ai/terms"
+  },
+  "name": {
+    "short": "Dealer Desk",
+    "full": "Dealer Desk: stock app with a CopilotKit assistant"
+  },
+  "description": {
+    "short": "A CopilotKit web app (app + chat) running as a Teams tab.",
+    "full": "Dealer stock app with an embedded CopilotKit assistant that filters the table, charts the stock and reserves vehicles with a confirmation step. The whole web app runs inside Teams as a tab: personal app, chat, channel or meeting."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#5B5FC7",
+  "supportsChannelFeatures": "tier1",
+  "staticTabs": [
+    {
+      "entityId": "dealer-desk",
+      "name": "Dealer Desk",
+      "contentUrl": "{{PUBLIC_URL}}/",
+      "websiteUrl": "{{PUBLIC_URL}}/",
+      "scopes": ["personal"]
+    },
+    {
+      "entityId": "about",
+      "scopes": ["personal"]
+    }
+  ],
+  "configurableTabs": [
+    {
+      "configurationUrl": "{{PUBLIC_URL}}/config",
+      "canUpdateConfiguration": true,
+      "scopes": ["team", "groupChat"],
+      "context": [
+        "channelTab",
+        "privateChatTab",
+        "meetingChatTab",
+        "meetingDetailsTab",
+        "meetingSidePanel"
+      ]
+    }
+  ],
+  "permissions": ["identity"],
+  "validDomains": ["{{PUBLIC_HOST}}"]
+}

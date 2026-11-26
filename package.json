@@ -1,0 +1,30 @@
+{
+  "name": "copilotkit-teams-tab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3460",
+    "build": "next build",
+    "start": "next start -p 3460",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package:teams": "node scripts/package-teams.mjs"
+  },
+  "dependencies": {
+    "@copilotkit/react-core": "1.71.0",
+    "@copilotkit/runtime": "1.71.0",
+    "@microsoft/teams-js": "2.59.0",
+    "hono": "^4.11.4",
+    "next": "^16.0.10",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5",
+    "vitest": "^3.2.0"
+  }
+}
